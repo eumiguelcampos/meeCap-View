@@ -1,0 +1,22 @@
+{
+  "name": "meecap-view",
+  "productName": "meeCap View",
+  "version": "1.0.0",
+  "description": "meeCap View - monitor HDMI de baixo atraso para placas de captura USB - MEE Automation",
+  "author": "MEE Automation",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "instalador": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "br.com.mee.meecapview",
+    "productName": "meeCap View",
+    "files": ["src/**", "package.json"],
+    "win": { "target": "nsis", "icon": "icone.ico" },
+    "nsis": { "oneClick": true, "perMachine": false, "shortcutName": "meeCap View" },
+    "directories": { "output": "dist" }
+  },
+  "devDependencies": { "electron": "^45.6.2", "electron-builder": "^26.18.0" }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; style-src 'self' 'unsafe-inline'">
+<title>meeCap View</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="nitidez" color-interpolation-filters="sRGB"><feConvolveMatrix id="kernel" order="3" kernelMatrix="0 0 0 0 1 0 0 0 0" preserveAlpha="true"/></filter></svg>
+
+<video id="video" autoplay playsinline muted></video>
+
+<div class="espera" id="espera">
+  <img class="logo" src="marca/mee-branco.jpg" alt="mee"><img class="logo2" src="marca/mee-preto.jpg" alt="mee">
+  <h1>meeCap View</h1>
+  <div class="vidro seletor">
+    <select id="dispositivo"></select>
+    <button class="b p" id="conectar">Conectar</button>
+  </div>
+  <p class="suave" id="msg">Procurando adaptador...</p>
+  <div class="vidro seletor opcoes-rapidas">
+    <label><span>Conectar automático</span><input type="checkbox" id="conectarAuto2"></label>
+  </div>
+  <footer class="cred">Desenvolvido por MEE Automation</footer>
+</div>
+
+<div class="topo" id="topo" hidden>
+  <span class="chip"><span class="dot"></span><span id="info">Ao vivo</span></span>
+  <span class="chip" id="avisoGravando" hidden><span class="dot rec-dot"></span>Gravando</span>
+</div>
+
+<div class="vidro barra" id="barra" hidden>
+  <button class="b p" id="btnCheia"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Tela cheia</span></button>
+  <button class="b" id="btnMudo"><span class="i-som"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span><span class="i-mudo" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></span><span id="rotMudo">Áudio</span></button>
+  <button class="b" id="btnAjustes"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Ajustes</span></button>
+  <button class="b" id="btnFoto"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg><span>Foto</span></button>
+  <button class="b" id="btnGravar"><span class="i-rec rec"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7" fill="currentColor"/></svg></span><span class="i-stop" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg></span><span id="rotGravar">Gravar</span></button>
+  <button class="b" id="btnDesconectar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10M7.5 9.5L12 14l4.5-4.5M5 19h14"/></svg><span>Desconectar</span></button>
+</div>
+
+<aside class="vidro painel" id="painel" hidden>
+  <div class="cab"><h3>Ajustes</h3><button class="b" id="fechar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="rolagem">
+    <h4>Desempenho</h4>
+    <div class="lin">Modo<div class="seg" id="modo"><i data-v="atraso">Menor atraso</i><i data-v="equilibrado">Equilibrado</i><i data-v="qualidade">Qualidade</i></div></div>
+    <div class="lin">Resolução<select id="resolucao"><option value="auto">Automática (máxima)</option><option value="1920x1080">1920×1080</option><option value="1280x720">1280×720</option><option value="1024x768">1024×768</option><option value="800x600">800×600</option><option value="640x480">640×480</option></select></div>
+    <div class="lin">Taxa de quadros<select id="fps"><option>60</option><option>50</option><option>30</option><option>25</option><option>24</option></select></div>
+
+    <h4>Imagem</h4>
+    <div class="lin">Brilho<input type="range" id="brilho" min="0" max="100"></div>
+    <div class="lin">Contraste<input type="range" id="contraste" min="0" max="100"></div>
+    <div class="lin">Saturação<input type="range" id="saturacao" min="0" max="100"></div>
+    <div class="lin">Nitidez<input type="range" id="nitidez" min="0" max="100"></div>
+    <div class="lin">Proporção<select id="proporcao"><option value="ajustar">Ajustar</option><option value="preencher">Preencher (corta)</option><option value="esticar">Esticar</option></select></div>
+    <div class="lin">Girar<select id="giro"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div>
+    <div class="lin">Espelhar<label class="tg"><input type="checkbox" id="espelhar"><i></i></label></div>
+
+    <h4>Áudio do HDMI</h4>
+    <div class="lin">Capturar áudio<label class="tg"><input type="checkbox" id="audioLigado"><i></i></label></div>
+    <div class="lin">Volume<input type="range" id="volume" min="0" max="100"></div>
+    <div class="lin">Entrada<select id="audioEntrada"></select></div>
+    <div class="lin">Saída<select id="audioSaida"></select></div>
+
+    <h4>Sistema</h4>
+    <div class="lin">Conectar automático<label class="tg"><input type="checkbox" id="conectarAuto"><i></i></label></div>
+    <div class="lin">Iniciar com o Windows<label class="tg"><input type="checkbox" id="iniciarComWindows"><i></i></label></div>
+    <div class="lin">Abrir em tela cheia<label class="tg"><input type="checkbox" id="telaCheiaAoIniciar"><i></i></label></div>
+    <div class="lin">Tema<div class="seg" id="tema"><i data-v="escuro">Escuro</i><i data-v="claro">Claro</i></div></div>
+    <div class="lin"><button class="b" id="restaurar">Restaurar padrão</button></div>
+    <p class="suave pequeno">meeCap View · Desenvolvido por MEE Automation</p>
+  </div>
+</aside>
+
+<script src="app.js"></script>
+</body>
+</html>
